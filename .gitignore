@@ -1,0 +1,6 @@
+# 教師機本機設定（含 AI 金鑰），不得進版本控制
+local-data/
+node_modules/
+*.local.*
+.env
+.env.*

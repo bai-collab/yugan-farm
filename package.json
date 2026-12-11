@@ -1,0 +1,15 @@
+{
+  "name": "yugan-farm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "語感農場：用中文句子操控農田的國小語文遊戲（第一期，本機服務）",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:mock": "node server.mjs --mock",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

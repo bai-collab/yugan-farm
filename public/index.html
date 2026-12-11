@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>語感農場</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js 固定版本，從 CDN 載入；載入失敗時 app.js 會改成文字模式 -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header id="app-header">
+    <h1>語感農場</h1>
+    <span id="mode-badge" hidden>模擬模式</span>
+  </header>
+
+  <main id="main">
+    <section id="stage" aria-label="農田畫面">
+      <div id="scene-host"></div>
+      <p id="scene-fail" hidden>3D 畫面載入失敗，仍可用文字遊玩</p>
+    </section>
+
+    <aside id="panel" aria-label="農場狀態">
+      <div id="day-box" class="card"><span class="label">今天是</span> 第 <strong id="day-num">1</strong> 天</div>
+
+      <div id="resources" class="card">
+        <div class="res-row"><span class="label">種子</span><span id="seeds-text"></span></div>
+        <div class="res-row"><span class="label">籃子</span><span id="basket-text"></span></div>
+      </div>
+
+      <div id="plots" aria-label="六格田的狀態"></div>
+
+      <div id="log-box" class="card">
+        <ul id="log" role="log" aria-live="polite" aria-label="遊戲訊息"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <section id="dock" aria-label="輸入區">
+    <div id="hints">
+      <span class="hints-label">可以這樣說：</span>
+    </div>
+    <p id="bubble" aria-live="polite">打一句話，讓農場動起來吧！</p>
+    <div id="input-row">
+      <input id="sentence" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             enterkeyhint="send" aria-label="請輸入一句話" placeholder="在這裡打字，可以用注音">
+      <span id="counter" aria-live="off"></span>
+      <button id="send" type="button">送出</button>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
